@@ -8,7 +8,7 @@ from PIL import Image
 def loaded():
     return "Converter Siap Digunakan"
 
-async def convert_pdf(pdf_path, output_dir, dpi=150, quality=85, progress_callback=None):
+async def convert_pdf(pdf_path, output_dir, dpi=150, quality=85, progress_callback=None, format_output='webp'):
     pdf_path = Path(pdf_path)
     output_dir = Path(output_dir)
 
@@ -47,29 +47,45 @@ async def convert_pdf(pdf_path, output_dir, dpi=150, quality=85, progress_callba
                 pix.samples
             )
 
-            # Tentukan nama file
+            format_output = format_output.lower()
+
+            pillow_formats = {
+                'webp': 'webp',
+                'png': 'png',
+                'jpg': 'jpeg', 
+                'jpeg': 'jpeg'
+            }
+
+            if format_output not in pillow_formats:
+                raise ValueError(f"Format tidak didukung: {format_output}")
+            
+
             if total > 1:
-                filename = (
-                    f"{pdf_path.stem}-HALAMAN_{index + 1}.webp"
-                )
+                filename = f"{pdf_path.stem}-HALAMAN_{index + 1}.{format_output}"
             else:
-                filename = f"{pdf_path.stem}.webp"
+                filename = f"{pdf_path.stem}.{format_output}"
 
             output_file = target_folder / filename
 
-            # Simpan sebagai WebP
+            save_options = {
+                'webp': {'quality': int(quality),'method': 6},
+                'jpeg': {'quality': int(quality),'optimize': True},
+                'jpg': {'quality': int(quality),'optimize': True},
+                'png': {'optimize': True},
+
+            }
+
             image.save(
                 output_file,
-                "WEBP",
-                quality=int(quality),
-                method=6
+                pillow_formats[format_output],
+                **save_options[format_output]
             )
 
             image.close()
 
             results.append(str(output_file))
 
-            # Kirim informasi progress ke JavaScript
+            # informasi progress yang diterima js
             if progress_callback is not None:
                 progress_callback(
                     index + 1,
@@ -77,7 +93,7 @@ async def convert_pdf(pdf_path, output_dir, dpi=150, quality=85, progress_callba
                     f"Halaman {index + 1} dari {total}"
                 )
 
-            # Beri kesempatan browser memperbarui UI
+            # jeda Ui
             await asyncio.sleep(0)
 
         return results
