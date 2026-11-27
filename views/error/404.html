@@ -1,0 +1,74 @@
+
+<main class="hero min-h-screen bg-base-100 text-base-content overflow-hidden">
+    <div class="hero-content flex-col lg:flex-row gap-12 lg:gap-20 max-w-6xl w-full px-6 py-16">
+
+        <!-- Ilustrasi 404 -->
+        <div class="relative flex items-center justify-center w-full max-w-md aspect-square">
+
+            <!-- Angka 404 -->
+            <span class="absolute text-[clamp(10rem,25vw,19rem)] font-black tracking-tighter text-primary/15 select-none">
+                4&nbsp;&nbsp;4
+            </span>
+
+            <!-- Lingkaran utama -->
+            <div class="relative z-10 flex items-center justify-center size-48 md:size-64 rounded-full bg-primary/10 border border-primary/20 shadow-xl shadow-primary/10">
+
+                <div class="flex items-center justify-center size-36 md:size-48 rounded-full bg-gradient-to-br from-primary to-secondary text-primary-content shadow-2xl">
+                    <i class="ri-planet-line text-7xl md:text-8xl"></i>
+                </div>
+
+            </div>
+
+            <!-- Dekorasi -->
+            <i class="ri-sparkling-2-fill absolute top-[15%] left-[15%] text-3xl text-primary/60"></i>
+            <i class="ri-star-fill absolute top-[25%] right-[10%] text-2xl text-secondary/60"></i>
+            <i class="ri-sparkling-fill absolute bottom-[18%] left-[20%] text-2xl text-primary/50"></i>
+            <i class="ri-circle-fill absolute bottom-[25%] right-[15%] text-xs text-secondary/50"></i>
+
+            <!-- Orbit -->
+            <div class="absolute inset-[8%] rounded-full border border-dashed border-primary/20 rotate-12"></div>
+        </div>
+
+        <!-- Konten -->
+        <section class="flex flex-col items-center lg:items-start text-center lg:text-left max-w-lg">
+
+            <div class="badge badge-primary badge-outline mb-5 gap-2 px-4 py-3">
+                <i class="ri-error-warning-line"></i>
+                ERROR 404
+            </div>
+
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight">
+                Halaman Tidak
+                <span class="text-primary">Ditemukan.</span>
+            </h1>
+
+            <p class="mt-6 text-base md:text-lg text-base-content/60 leading-relaxed">
+                Sepertinya kamu tersesat di luar angkasa.
+                Halaman yang kamu cari mungkin telah dipindahkan,
+                dihapus, atau memang tidak pernah ada.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-3 mt-8">
+
+                <a href="/" class="btn btn-primary btn-lg rounded-full px-8 shadow-lg shadow-primary/20">
+                    <i class="ri-home-4-line text-xl"></i>
+                    Kembali ke Beranda
+                </a>
+
+                <button
+                    onclick="history.back()"
+                    class="btn btn-ghost btn-lg rounded-full"
+                >
+                    <i class="ri-arrow-left-line text-xl"></i>
+                    Halaman Sebelumnya
+                </button>
+
+            </div>
+
+            <p class="mt-10 text-xs text-base-content/40 tracking-widest uppercase">
+                Nothing to see here... yet.
+            </p>
+
+        </section>
+    </div>
+</main>
