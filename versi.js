@@ -1,6 +1,6 @@
 window.dataServer = {
 
-    versi: "4.3.8",
+    versi: "4.3.8.1",
     changeLog: `
             - Fix data array bocor di quiz scripting
 
