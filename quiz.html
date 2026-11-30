@@ -920,7 +920,7 @@ display: block;
   <div id="nextOverlay"></div>
   <div id="elmBlok"></div>
   <div id="toast-container"></div>  
-  <h1 class="judulUtama">Quiz Mourop Apalan v<span id="versiFile">4.3.8</span></h1>
+  <h1 class="judulUtama">Quiz Mourop Apalan v<span id="versiFile">4.3.8.1</span></h1>
   <button id="pilihMode" class="pilihMode"></button>
 
   <!-- Tombol Stop Quiz -->
@@ -1269,7 +1269,7 @@ display: block;
   <button class="tombol-start-quiz" id="startKotoba"></button>
   <button style="display: none;" id="btnPeriksaMM">Akhiri & Periksa Jawaban</button>
   <button style="display: none;" id="btnBuatMM">Mulai Lagi</button>
-  <br><div class="hak"><strong>Buatan <a href="https://herlambangyp.ct.ws/" style="color: cadetblue;text-decoration: none;">@Herlambang YP</a></strong></div>
+  <br><div class="hak"><strong>Buatan <a href="https://herlambangyp.github.io/" style="color: cadetblue;text-decoration: none;">@Herlambang YP</a></strong></div>
 
   <div id="footnote" class="text-kecil">*Web diload sepenuhnya tanpa data internet</div>
 </div>
@@ -6871,9 +6871,6 @@ ${pesanEror.join('\n')}
       <button class="${isType1?'':'gaSiap'} textNormal" onclick="helperMode='pilganCustom-kanji';${isType1?`modeTerpilih('bentukSoal', 'Quiz Pilihan Ganda (kanji) by ${author}')`:`pesan('Format Huruf tidak mendukung quiz pilihan ganda')`}">Mulai Pilgan (kanji)</button>
       <button class="textNormal" onclick="helperMode='scripting';modeTerpilih('menulis', 'Quiz Menulis, script by ${author}')">Mulai Menulis (kanji)</button>
     </div>
-    Data Soal:
-    <br>
-    ${JSON.stringify(hrfValid)}
     `
   // btnStartCustom.textContent = `Pilih Tindakan Dibawah ini`
 }

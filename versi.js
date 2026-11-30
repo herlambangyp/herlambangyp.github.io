@@ -2,7 +2,7 @@ window.dataServer = {
 
     versi: "4.3.8",
     changeLog: `
-            - Menambahkan kotoba SSW Kaigo 2025
+            - Fix data array bocor di quiz scripting
 
             - ongoing:
               + hasil parsing script akan bisa dijadikan file sendiri (file.qs) untuk disimpan.
@@ -10,6 +10,9 @@ window.dataServer = {
             `,
 
     changeLogVersiLama:`
+
+        4.3.8
+            - Menambahkan kotoba SSW Kaigo 2025
 
         4.3.6
             - Bagian "Buat quiz" sudah bisa digunakan untuk berbagai mode. Tetapi belum bisa disimpan
